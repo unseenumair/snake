@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="keywords" content="calculator, modern calculator, javascript calculator, easy calculator, responsive calculator, web calculator, animated calculator, HTML CSS JS project, modern UI calculator, js eval calculator">
+    <meta name="description" content="Modern responsive light themed web Calculator. Live demo by Umair Shakoor.">
+    <title>Snake Game - Umair Shakoor</title>
+    
+    <!-- Preloading Styles -->
+    <!-- <link rel="preload" href="styles.css" as="style"> -->
+    <!-- <link rel="preload" href="https://fonts.googleapis.com/css2?family=Quicksand:wght@600&display=swap" as="style"> -->
+    
+    <!-- Linking Styles -->
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;900&display=swap"> 
+    <!-- <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/unseenumair/universal-signature@main/styles.css"> -->
+    
+    <!-- Fav -->
+    <link rel="icon" type="image/png" href="assets/favicon.png"/> 
+    <!-- <link rel="icon" type="image/svg+xml" href="assets/fav/favicon.svg" /> -->
+    <!-- <link rel="shortcut icon" href="assets/fav/favicon.ico" /> -->
+    <!-- <link rel="apple-touch-icon" sizes="180x180" href="assets/fav/apple-touch-icon.png" /> -->
+    <!-- <meta name="apple-mobile-web-app-title" content="Calculator" /> -->
+    <!-- <link rel="manifest" href="assets/fav/site.webmanifest" /> -->
+    
+    <!-- Canonical URL -->
+    <!-- <link rel="canonical" href="https://unseenumair.github.io/calculator/"> -->
+
+	<!-- CDN -->
+	    <!-- <script src="https://code.iconify.design/iconify-icon/3.0.0/iconify-icon.min.js" defer></script> -->
+    
+    <!-- Open Graph -->
+    <!-- <meta property="og:title" content="Calculator - Umair Shakoor"> -->
+    <!-- <meta property="og:description" content="Modern responsive light themed web Calculator. Live demo by Umair Shakoor."> -->
+    <!-- <meta property="og:url" content="https://unseenumair.github.io/calculator/"> -->
+    <!-- <meta property="og:type" content="website"> -->
+    <!-- <meta property="og:image" content="https://unseenumair.github.io/calculator/assets/preview.jpg"> -->
+    
+    <!-- Twitter Card -->
+    <!-- <meta name="twitter:card" content="summary_large_image"> -->
+    <!-- <meta name="twitter:title" content="Calculator - Umair Shakoor"> -->
+    <!-- <meta name="twitter:description" content="Modern responsive light themed web Calculator. Live demo by Umair Shakoor."> -->
+    <!-- <meta name="twitter:image" content="https://unseenumair.github.io/calculator/assets/preview.jpg"> -->
+    
+    <!-- JSON-LD -->
+    <!-- <script type="application/ld+json"> -->
+    <!-- { -->
+      <!-- "@context":"https://schema.org", -->
+      <!-- "@type":"WebApplication", -->
+      <!-- "name":"Calculator", -->
+      <!-- "url":"https://unseenumair.github.io/calculator/", -->
+      <!-- "author":{"@type":"Person","name":"Umair Shakoor","url":"https://unseenumair.github.io/"}, -->
+      <!-- "description":"Modern responsive light themed web Calculator. Live demo by Umair Shakoor." -->
+    <!-- } -->
+    <!-- </script> -->
+</head>
+<body class="center"> 
+	<main>
+		<section class="center">
+			<div class="scoreCont center">
+				<span>Hi SCORE</span>
+				<div id="highScore" class="hover score">0</div>
+			</div>
+			<div class="scoreCont center">
+				<span>SCORE</span>
+				<div id="score" class="hover score">0</div>
+			</div>
+		</section>
+		<section id="board"></section>
+		<section id="keysCont" class="center">
+			<svg id="ArrowUp" class="center" viewBox="0 0 24 24"><path d="M16.21 16H7.79a1.76 1.76 0 0 1-1.59-1a2.1 2.1 0 0 1 .26-2.21l4.21-5.1a1.76 1.76 0 0 1 2.66 0l4.21 5.1A2.1 2.1 0 0 1 17.8 15a1.76 1.76 0 0 1-1.59 1"/></svg>
+			<svg id="ArrowLeft" class="center" viewBox="0 0 24 24"><path d="M13.54 18a2.06 2.06 0 0 1-1.3-.46l-5.1-4.21a1.7 1.7 0 0 1 0-2.66l5.1-4.21a2.1 2.1 0 0 1 2.21-.26a1.76 1.76 0 0 1 1.05 1.59v8.42a1.76 1.76 0 0 1-1.05 1.59a2.2 2.2 0 0 1-.91.2"/></svg>
+			<svg id="ArrowRight" class="center" viewBox="0 0 24 24"><path d="M10.46 18a2.2 2.2 0 0 1-.91-.2a1.76 1.76 0 0 1-1.05-1.59V7.79A1.76 1.76 0 0 1 9.55 6.2a2.1 2.1 0 0 1 2.21.26l5.1 4.21a1.7 1.7 0 0 1 0 2.66l-5.1 4.21a2.06 2.06 0 0 1-1.3.46"/></svg>
+			<svg id="ArrowDown" class="center" viewBox="0 0 24 24"><path d="M12 17a1.72 1.72 0 0 1-1.33-.64l-4.21-5.1a2.1 2.1 0 0 1-.26-2.21A1.76 1.76 0 0 1 7.79 8h8.42a1.76 1.76 0 0 1 1.59 1.05a2.1 2.1 0 0 1-.26 2.21l-4.21 5.1A1.72 1.72 0 0 1 12 17"/></svg>
+		</section>
+	</main>
+	<aside>
+		<div class="overlay center" id="loadingElement" style="transition: opacity 1.5s ease 0.05s;">
+			<h1>SNAKE GAME</h1>
+			<svg width="86" height="45" viewBox="0 0 86 45"><defs><style>
+			              @keyframes loadership_DKFJV_wave {
+			                0%, 100% { 
+			                  transform: translateY(0);
+			                }
+			                50% { 
+			                  transform: translateY(36px);
+			                }
+			              }
+			            </style></defs><circle cx="4.5" cy="4.5" r="4.5" fill="#ffffff" style="animation-name:loadership_DKFJV_wave;animation-duration:1s;animation-iteration-count:infinite;animation-direction:alternate;animation-timing-function:ease-in-out;animation-delay:0.00s;transform-origin:center"></circle><circle cx="15.5" cy="4.5" r="4.5" fill="#ffffff" style="animation-name:loadership_DKFJV_wave;animation-duration:1s;animation-iteration-count:infinite;animation-direction:alternate;animation-timing-function:ease-in-out;animation-delay:0.13s;transform-origin:center"></circle><circle cx="26.5" cy="4.5" r="4.5" fill="#ffffff" style="animation-name:loadership_DKFJV_wave;animation-duration:1s;animation-iteration-count:infinite;animation-direction:alternate;animation-timing-function:ease-in-out;animation-delay:0.25s;transform-origin:center"></circle><circle cx="37.5" cy="4.5" r="4.5" fill="#ffffff" style="animation-name:loadership_DKFJV_wave;animation-duration:1s;animation-iteration-count:infinite;animation-direction:alternate;animation-timing-function:ease-in-out;animation-delay:0.38s;transform-origin:center"></circle><circle cx="48.5" cy="4.5" r="4.5" fill="#ffffff" style="animation-name:loadership_DKFJV_wave;animation-duration:1s;animation-iteration-count:infinite;animation-direction:alternate;animation-timing-function:ease-in-out;animation-delay:0.50s;transform-origin:center"></circle><circle cx="59.5" cy="4.5" r="4.5" fill="#ffffff" style="animation-name:loadership_DKFJV_wave;animation-duration:1s;animation-iteration-count:infinite;animation-direction:alternate;animation-timing-function:ease-in-out;animation-delay:0.63s;transform-origin:center"></circle><circle cx="70.5" cy="4.5" r="4.5" fill="#ffffff" style="animation-name:loadership_DKFJV_wave;animation-duration:1s;animation-iteration-count:infinite;animation-direction:alternate;animation-timing-function:ease-in-out;animation-delay:0.75s;transform-origin:center"></circle><circle cx="81.5" cy="4.5" r="4.5" fill="#ffffff" style="animation-name:loadership_DKFJV_wave;animation-duration:1s;animation-iteration-count:infinite;animation-direction:alternate;animation-timing-function:ease-in-out;animation-delay:0.88s;transform-origin:center"></circle></svg>
+		</div>
+		<div class="overlay center" style="display: none;"  id="overElement">
+			<h2>GAME OVER</h2>
+			<button class="hover center" id="start"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path fill="#000" d="M5.536 21.886a1 1 0 0 0 1.033-.064l13-9a1 1 0 0 0 0-1.644l-13-9A1 1 0 0 0 5 3v18a1 1 0 0 0 .536.886"/></svg> Play Again!</button>
+		</div>
+		<div style="display: none;">
+			<audio id="input" src="assets/input.mp3" preload="auto" autoplay="false"></audio>
+			<audio id="bite" src="assets/bite.mp3" preload="auto" autoplay="false"></audio>
+			<audio id="over" src="assets/over.mp3" preload="auto" autoplay="false"></audio>
+			<audio id="won" src="assets/won.mp3" preload="auto" autoplay="false"></audio>
+		</div>
+	</aside>
+	<footer class="center">
+		<span>SNAKE</span><a href="https://unseenumair.github.io/" target="_blank" rel="noopener noreferrer"  class="hover">BY UMAIR</a>
+	</footer>
+	<!-- JS -->
+	<!-- <script type="text/javascript"> -->
+		<!-- // Hide Loading Screen -->
+		<!-- const loadingElement = document.querySelector("#loadingElement"); -->
+<!--  -->
+		<!-- window.onload = () => { -->
+			<!-- loadingElement.style.opacity = "0"; -->
+			<!-- setTimeout(()=>{loadingElement.style.display = "none";}, 1000); -->
+		<!-- } -->
+	<!-- </script> -->
+	<script src="js/main.js" defer></script> 
+</body>
+</html>
